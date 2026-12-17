@@ -306,6 +306,12 @@ public class ClientHelper {
                 ssnUrl = "https://sapienzastudents.net/cybersec/";
                 break;
 
+            // "Data Science"
+            case 32344:
+            case 33519:
+                ssnUrl = "https://sapienzastudents.net/datasci/";
+                break;
+
             // "Filosofia"
             case 30850:
             case 33525:
