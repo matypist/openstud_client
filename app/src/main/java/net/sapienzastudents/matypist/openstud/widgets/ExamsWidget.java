@@ -79,9 +79,10 @@ public class ExamsWidget extends AppWidgetProvider {
 
     private static void scheduleNextUpdate(Context context) {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (alarmManager == null) return;
         Intent intent = new Intent(context, ExamsWidget.class);
         intent.setAction("ACTION_SCHEDULED_UPDATE");
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         // Get a ZonedDateTime instance for midnight tomorrow.
         ZonedDateTime ldtZoned = LocalDateTime.now().atZone(ZoneId.systemDefault());
         ldtZoned = ldtZoned.withHour(0).withMinute(1).plusDays(1).withNano(0);
