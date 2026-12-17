@@ -118,7 +118,12 @@ public class TaxAdapter extends RecyclerView.Adapter<TaxAdapter.TaxHolder> {
                 txtCode.setText(context.getString(R.string.payment_number_ext, tax.getCode()));
                 txtPaymentDescription.setTextSize(TypedValue.COMPLEX_UNIT_PX, context.getResources().getDimension(R.dimen.big_text_tax));
                 txtPaymentDescription.setTypeface(null, Typeface.BOLD);
-                txtPaymentDate.setText(context.getString(R.string.payment_date, tax.getPaymentDate().format(formatter)));
+                if (tax.getPaymentDate() != null) {
+                    txtPaymentDate.setVisibility(View.VISIBLE);
+                    txtPaymentDate.setText(context.getString(R.string.payment_date, tax.getPaymentDate().format(formatter)));
+                } else {
+                    txtPaymentDate.setVisibility(View.GONE);
+                }
                 List<PaymentDescription> list = tax.getPaymentDescriptionList();
                 if (!list.isEmpty())
                     txtPaymentDescription.setText(tax.getPaymentDescriptionList().get(0).getDescription());

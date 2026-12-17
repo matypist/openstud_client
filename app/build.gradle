@@ -54,7 +54,6 @@ android {
             dimension "releaseType"
         }
     }
-    buildToolsVersion '29.0.3'
 
 }
 
@@ -76,7 +75,7 @@ dependencies {
     implementation 'androidx.biometric:biometric:1.0.1'
     implementation 'androidx.recyclerview:recyclerview:1.1.0'
     implementation 'androidx.legacy:legacy-preference-v14:1.0.0'
-    implementation 'com.github.matypist:openstud_driver:0.61.3'
+    implementation 'com.github.matypist:openstud_driver:0.61.4'
     implementation 'com.jakewharton:butterknife:10.2.1'
     implementation 'com.google.code.gson:gson:2.8.6'
     implementation "com.mikepenz:aboutlibraries:6.2.3"
